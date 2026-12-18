@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} · Зерно{% endblock %}
+{% block content %}
+<section class="shell page-section error-page">
+  <p class="error-code">Ошибка {{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ detail }}</p>
+  {% if user %}
+    <a class="button" href="{{ url_for('account') }}">Мои заказы</a>
+  {% else %}
+    <a class="button" href="{{ url_for('home') }}">На главную</a>
+  {% endif %}
+</section>
+{% endblock %}

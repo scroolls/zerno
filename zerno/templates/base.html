@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>{% block title %}Зерно{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="{{ url_for('home') }}" aria-label="Зерно, главная">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Зерно<span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+      <nav class="navigation" aria-label="Основная навигация">
+        <a href="{{ url_for('catalog') }}"{% if request.endpoint in ['catalog', 'order_new'] %} aria-current="page"{% endif %}>Каталог</a>
+        {% if user %}
+          <a class="nav-account" href="{{ url_for('account') }}"{% if request.endpoint in ['account', 'order_detail'] %} aria-current="page"{% endif %}>Мои заказы</a>
+        {% else %}
+          <a class="nav-account" href="{{ url_for('login') }}"{% if request.endpoint in ['login', 'register'] %} aria-current="page"{% endif %}>Войти</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="shell notices">
+          {% for category, message in messages %}<p class="notice notice-{{ category }}" role="status">{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

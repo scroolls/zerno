@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'components.html' import product_card %}
+{% block title %}Каталог · Зерно{% endblock %}
+{% block content %}
+<section class="shell page-section">
+  <div class="page-intro">
+    <h1>Каталог</h1>
+    <p class="lead">Цельное зерно и крупы в упаковках по 5 и 10 кг. Цена указана за упаковку.</p>
+  </div>
+  <nav class="filters" aria-label="Категории товаров">
+    <a href="{{ url_for('catalog') }}"{% if not category or category == 'all' %} aria-current="page"{% endif %}>Все товары</a>
+    {% for slug, label in categories.items() %}
+      <a href="{{ url_for('catalog', category=slug) }}"{% if category == slug %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}{{ product_card(product, categories) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><p>В этой категории пока нет товаров.</p><a class="text-link" href="{{ url_for('catalog') }}">Все товары</a></div>
+  {% endif %}
+</section>
+{% endblock %}

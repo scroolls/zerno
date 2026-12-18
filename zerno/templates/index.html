@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'components.html' import product_card %}
+{% block title %}Зерно · Зерно и крупы от хозяйств{% endblock %}
+{% block content %}
+<section class="hero shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Зерно нового<br>урожая</h1>
+    <p class="lead">Пшеница, ячмень и гречка от небольших хозяйств. Выберите товар и количество упаковок.</p>
+    <a class="button" href="{{ url_for('catalog') }}">Смотреть каталог</a>
+  </div>
+  <figure class="hero-figure">
+    <img src="{{ url_for('static', filename='images/harvest.webp') }}" width="620" height="580" alt="Спелая пшеница на поле в вечернем свете" fetchpriority="high">
+  </figure>
+</section>
+<section class="shell product-section" aria-labelledby="products-title">
+  <div class="section-heading">
+    <h2 id="products-title">Зерно и крупы</h2>
+  </div>
+  <div class="product-grid">
+    {% for product in products %}{{ product_card(product, categories) }}{% endfor %}
+  </div>
+</section>
+{% endblock %}

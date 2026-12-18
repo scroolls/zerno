@@ -1,0 +1,25 @@
+{% macro money(amount) -%}
+  {{ "{:,}".format(amount).replace(",", " ") }} ₽
+{%- endmacro %}
+
+{% macro order_number(id) -%}
+  № {{ '%04d'|format(id) }}
+{%- endmacro %}
+
+{% macro day(date) -%}
+  {{ date[8:10] }}.{{ date[5:7] }}.{{ date[:4] }}
+{%- endmacro %}
+
+{% macro product_card(product, categories) %}
+  <article class="product">
+    <img class="product-photo" src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="" width="620" height="465">
+    <div class="product-meta"><span>{{ categories[product.category] }}</span><span>{{ product.pack_kg }} кг / упаковка</span></div>
+    <h3>{{ product.name }}</h3>
+    <p class="product-origin">{{ product.origin }}</p>
+    <p class="product-description">{{ product.description }}</p>
+    <div class="product-action">
+      <strong>{{ money(product.price) }}</strong>
+      <a class="button button-outline button-small" href="{{ url_for('order_new', product=product.id) }}" aria-label="Выбрать: {{ product.name }}">Выбрать</a>
+    </div>
+  </article>
+{% endmacro %}

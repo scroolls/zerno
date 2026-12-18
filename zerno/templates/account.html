@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'components.html' import money, order_number, day %}
+{% block title %}Мои заказы · Зерно{% endblock %}
+{% block content %}
+<section class="shell page-section">
+  <div class="page-intro">
+    <h1>Мои заказы</h1>
+  </div>
+  <div class="account-layout">
+    <div class="order-list">
+      {% if orders %}
+        <ul class="record-list">
+          {% for order in orders %}
+            <li>
+              <a class="order-record" href="{{ url_for('order_detail', order_id=order.id) }}">
+                <div><strong>Заказ {{ order_number(order.id) }}</strong><time datetime="{{ order.created_at[:10] }}">{{ day(order.created_at) }}</time></div>
+                <div class="record-name">{{ order.product_name }}<small>Упаковок: {{ order.item_count }}</small></div>
+                <div class="record-sum"><strong>{{ money(order.total) }}</strong><small>{{ order.status }}</small></div>
+                <span class="record-arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="empty">
+          <h2>Заказов пока нет</h2>
+          <p>После оформления заказ появится здесь.</p>
+          <a class="button" href="{{ url_for('catalog') }}">Перейти в каталог</a>
+        </div>
+      {% endif %}
+    </div>
+    <aside class="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">Профиль</h2>
+      <p class="profile-name">{{ user.name }}</p>
+      <p class="profile-email">{{ user.email }}</p>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button button-outline button-small" type="submit">Выйти из аккаунта</button>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock %}

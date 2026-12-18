@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% set is_register = mode == 'register' %}
+{% set heading = 'Создать аккаунт' if is_register else 'Вход в кабинет' %}
+{% block title %}{{ heading }} · Зерно{% endblock %}
+{% block content %}
+<section class="shell page-section auth-layout">
+  <div class="auth-panel">
+    <a class="back-link" href="{{ url_for('catalog') }}"><span aria-hidden="true">←</span> Каталог</a>
+    <h1>{{ heading }}</h1>
+    <p class="lead">{{ 'Аккаунт нужен, чтобы оформить заказ и вернуться к нему позже.' if is_register else 'Войдите, чтобы оформить заказ или посмотреть свои покупки.' }}</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if return_product %}<input type="hidden" name="product" value="{{ return_product }}">{% endif %}
+      {% if error %}
+        <p class="form-error" id="auth-error" role="alert">{{ error }}</p>
+      {% endif %}
+      {% if diagnostic %}
+        <details class="registration-diagnostic" open>
+          <summary>Сведения о запросе</summary>
+          <dl>
+            {% for label, value in diagnostic.items() %}
+              <dt>{{ label }}</dt><dd><code>{{ value }}</code></dd>
+            {% endfor %}
+            {% if example_name %}<dt>Профиль</dt><dd>{{ example_name }}</dd>{% endif %}
+          </dl>
+        </details>
+      {% endif %}
+      {% if is_register %}
+        <label for="name">Имя</label>
+        <input id="name" name="name" minlength="2" maxlength="60" autocomplete="name" value="{{ values.get('name', '') }}" required>
+      {% endif %}
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="username" value="{{ values.get('email', '') }}" required>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" maxlength="128" autocomplete="{{ 'new-password' if is_register else 'current-password' }}"{% if is_register %} minlength="10" aria-describedby="password-hint"{% endif %} required>
+      {% if is_register %}<p class="field-help" id="password-hint">Минимум 10 символов.</p>{% endif %}
+      <button class="button" type="submit">{{ 'Зарегистрироваться' if is_register else 'Войти' }}</button>
+    </form>
+    {% set alternate = 'login' if is_register else 'register' %}
+    {% set switch_url = url_for(alternate, product=return_product) if return_product else url_for(alternate) %}
+    <p class="auth-switch">{{ 'Уже есть аккаунт?' if is_register else 'Впервые в «Зерне»?' }} <a class="text-link" href="{{ switch_url }}">{{ 'Войти' if is_register else 'Создать аккаунт' }}</a></p>
+  </div>
+  <div class="auth-photo" aria-hidden="true"><img src="{{ url_for('static', filename='images/harvest.webp') }}" alt="" width="620" height="580"></div>
+</section>
+{% endblock %}

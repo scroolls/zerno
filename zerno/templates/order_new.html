@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'components.html' import money %}
+{% block title %}Оформление заказа · Зерно{% endblock %}
+{% block head %}<script src="{{ url_for('static', filename='order.js') }}" defer></script>{% endblock %}
+{% block content %}
+<section class="shell page-section">
+  <a class="back-link" href="{{ url_for('catalog') }}"><span aria-hidden="true">←</span> Каталог</a>
+  <div class="page-intro"><h1>Оформление заказа</h1></div>
+  <div class="checkout-layout">
+    <article class="checkout-product">
+      <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="" width="620" height="465">
+      <div>
+        <p class="product-meta">{{ categories[product.category] }}</p>
+        <h2>{{ product.name }}</h2>
+        <p class="product-origin">{{ product.origin }}</p>
+        <p>{{ money(product.price) }} за упаковку · {{ product.pack_kg }} кг</p>
+      </div>
+    </article>
+    <form method="post" class="checkout-summary" data-unit-price="{{ product.price }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <input type="hidden" name="request_token" value="{{ request_token }}">
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <label for="quantity">Количество упаковок</label>
+      <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="50" value="{{ quantity if quantity is not none else '' }}" aria-describedby="quantity-hint" required>
+      <p class="field-help" id="quantity-hint">От 1 до 50 упаковок.</p>
+      <div class="total-row" hidden data-total-row><span>Итого</span><output for="quantity"></output></div>
+      <p class="field-help checkout-note">Оплата и доставка недоступны.</p>
+      <button class="button" type="submit">Подтвердить заказ</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
